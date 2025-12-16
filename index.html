@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Citizen Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Define main color variables for easy adjustment */
+        :root {
+            --primary-neon: #00ffff; /* Cyan */
+            --secondary-neon: #ffc107; /* Amber/Yellow */
+            --dark-bg: #03080f; /* Even darker base */
+            --mid-dark-bg: #0d1a26;
+            --safe-green: #28a745;
+            --button-blue: #007bff; 
+        }
+
+        /* General Reset and Base Styles */
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            color: #ddd;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1; 
+            
+            /* Background Image (1.jpg) */
+            background-image: url('1.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed; 
+            background-color: var(--dark-bg); 
+        }
+
+        /* Applying the semi-transparent overlay to all main content sections */
+        header, section, footer, .chat-interface-section {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: rgba(3, 8, 15, 0.9);
+            position: relative;
+            z-index: 50; 
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.05) inset;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 1. STICKY SHINING HEADER/TITLE BAR */
+        /* ---------------------------------------------------- */
+        .page-header {
+            background-color: var(--mid-dark-bg); 
+            color: var(--primary-neon); 
+            padding: 20px 20px 15px;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            border-bottom: 4px solid var(--primary-neon); 
+            box-shadow: 0 5px 30px rgba(0, 255, 255, 0.4), 0 5px 10px rgba(0, 0, 0, 0.8); 
+            position: sticky; 
+            top: 0;
+            z-index: 1000; 
+        }
+        
+        /* Custom Image Logo (download.jpg) - Circled and Animated */
+        .cyber-logo {
+            display: inline-block; margin-bottom: 15px; width: 80px; height: 80px; 
+            border-radius: 50%; overflow: hidden; border: 4px solid var(--primary-neon); 
+            background-image: url('download.jpg'); background-size: cover; background-position: center;
+            animation: pulseGlow 1.8s infinite alternate ease-in-out; 
+            transition: transform 0.3s;
+        }
+        .cyber-logo:hover { transform: rotate(15deg); }
+        @keyframes pulseGlow { 0% { opacity: 0.9; box-shadow: 0 0 5px var(--primary-neon), 0 0 10px rgba(0, 255, 255, 0.5); } 100% { opacity: 1; box-shadow: 0 0 20px var(--primary-neon), 0 0 35px rgba(0, 255, 255, 0.7); } }
+        
+        /* Shining Title Text */
+        .header-title {
+            font-size: 2.5em; font-weight: 900; letter-spacing: 5px; text-transform: uppercase; margin: 0; padding: 0;
+            background: linear-gradient(90deg, var(--mid-dark-bg) 0%, #ffffff 50%, var(--mid-dark-bg) 100%);
+            background-size: 400% 100%;
+            -webkit-background-clip: text; /* CORRECTED */
+            -webkit-text-fill-color: transparent; /* CORRECTED */
+            text-shadow: 0 0 5px var(--primary-neon), 0 0 10px rgba(0, 255, 255, 0.5);
+            animation: textGlow 1.8s ease-in-out infinite alternate, shimmer 6s linear infinite; 
+        }
+        @keyframes textGlow { 0% { text-shadow: 0 0 7px var(--primary-neon), 0 0 15px var(--primary-neon); } 100% { text-shadow: 0 0 15px var(--primary-neon), 0 0 30px var(--primary-neon), 0 0 60px rgba(0, 255, 255, 0.9); } }
+        @keyframes shimmer { 0% { background-position: -500px 0; } 100% { background-position: 500px 0; } }
+        .header-tagline { font-size: 1.2em; color: var(--secondary-neon); margin-top: 10px; letter-spacing: 2px; padding-bottom: 5px; text-shadow: 0 0 5px rgba(255, 193, 7, 0.5); }
+        
+        
+        /* ---------------------------------------------------- */
+        /* 2. NEW FEATURES BAR (Quick Action Buttons) */
+        /* ---------------------------------------------------- */
+        .features-bar-container {
+            padding: 20px;
+            background-color: rgba(13, 26, 38, 0.95);
+            border-bottom: 2px solid var(--secondary-neon);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 900;
+        }
+
+        .features-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .features-bar button {
+            background-color: var(--button-blue);
+            color: white;
+            border: 1px solid transparent;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .features-bar button:hover {
+            background-color: var(--dark-bg);
+            color: var(--primary-neon);
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 10px var(--primary-neon);
+            transform: translateY(-2px);
+        }
+        
+        .features-bar button i {
+            margin-right: 8px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 3. HERO SECTION (Inspiring Text) */
+        /* ---------------------------------------------------- */
+        .hero-section { 
+            padding: 60px 20px; 
+            perspective: 1000px; 
+        }
+        .hero-section h1 { 
+            font-size: 2.8em; 
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2); 
+            color: white;
+        }
+        .hero-section h1 .fas { 
+            margin-right: 15px;
+        }
+        
+        .cta-button { 
+            display: inline-block; padding: 12px 30px; background-color: var(--secondary-neon); 
+            color: var(--dark-bg); text-decoration: none; border-radius: 50px; font-weight: 900; 
+            letter-spacing: 1px; border: 2px solid transparent; box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4); 
+            transform: translateZ(0); transition: all 0.4s ease-in-out; 
+        }
+        .cta-button:hover { 
+            background-color: var(--dark-bg); color: var(--secondary-neon); border-color: var(--secondary-neon); 
+            box-shadow: 0 0 20px var(--secondary-neon), 0 0 40px rgba(255, 193, 7, 0.6); 
+            transform: translateZ(10px) scale(1.05); 
+        }
+
+        /* ---------------------------------------------------- */
+        /* 4. SCROLLING MARQUEE BAR */
+        /* ---------------------------------------------------- */
+        .crime-animation-container { 
+            max-width: 100%; margin: 50px auto; overflow: hidden; height: 50px; 
+            border: 3px solid var(--primary-neon); background-color: rgba(0, 0, 0, 0.95); 
+            border-radius: 0; position: relative; box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); 
+            z-index: 50; 
+        }
+        .scrolling-help-text { position: absolute; width: 300%; height: 100%; display: flex; align-items: center; font-size: 1.5em; font-weight: bold; color: var(--secondary-neon); animation: scrollText 15s linear infinite; }
+        .scrolling-help-text span { padding-right: 150px; white-space: nowrap; text-shadow: 0 0 5px rgba(255, 193, 7, 0.5); }
+        @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-33.333%); } }
+        .security-logo-indicator { position: absolute; top: 50%; left: 50%; width: 100px; height: 100px; font-size: 3.5em; color: var(--safe-green); transform: translate(-50%, -50%); z-index: 10; animation: pulseSecurity 2s infinite alternate, floatLogo 5s ease-in-out infinite; text-shadow: 0 0 10px rgba(40, 167, 69, 0.7); }
+        @keyframes pulseSecurity { 0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.9; } 100% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; } }
+        @keyframes floatLogo { 0% { transform: translate(-50%, -50%); } 50% { transform: translate(-55%, -45%); } 100% { transform: translate(-50%, -50%); } }
+
+        /* ---------------------------------------------------- */
+        /* 5. CARD & INFO SECTION STYLES */
+        /* ---------------------------------------------------- */
+        .info-section h2 { color: var(--primary-neon); margin-bottom: 50px; font-size: 2em; text-shadow: 0 0 10px var(--primary-neon); }
+        .card-container { max-width: 1300px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 255, 255, 0.3); border-radius: 12px; padding: 25px; width: 300px; box-shadow: 0 8px 25px rgba(0,0,0,0.8); text-align: left; transform: rotateX(0deg); transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-10px) rotateX(5deg) scale(1.03); background: rgba(0, 255, 255, 0.05); box-shadow: 0 0 15px var(--primary-neon), 0 15px 30px rgba(0,0,0,0.9); }
+        .card h3 { color: var(--secondary-neon); margin-top: 0; }
+        .emergency-call { color: #dc3545; font-weight: bold; font-size: 1.1em; }
+        footer { background-color: var(--dark-bg); border-top: 1px solid rgba(0, 255, 255, 0.1); color: #aaa; padding: 20px; font-size: 0.9em; }
+
+
+        /* ---------------------------------------------------- */
+        /* 6. CHAT INTERFACE EMBED (New Feature Area) */
+        /* ---------------------------------------------------- */
+        .chat-container {
+            max-width: 800px; margin: 0 auto; background-color: rgba(13, 26, 38, 0.8); border: 1px solid var(--primary-neon); border-radius: 10px; padding: 25px; box-shadow: 0 0 20px rgba(0, 255, 255, 0.2); text-align: left; min-height: 400px;
+        }
+        .assistant-message { background-color: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid var(--primary-neon); color: white; font-size: 1.1em; }
+        .assistant-message strong { color: var(--secondary-neon); }
+        .user-options { list-style: none; padding: 0; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .user-options li button { width: 100%; padding: 12px; background-color: var(--secondary-neon); color: var(--dark-bg); border: none; border-radius: 5px; cursor: pointer; font-weight: bold; text-align: left; transition: all 0.3s; }
+        .user-options li button:hover { background-color: #ffd666; transform: scale(1.01); }
+        
+        /* ---------------------------------------------------- */
+        /* 7. CHATBOT BUTTON & POPUP */
+        /* ---------------------------------------------------- */
+        .chatbot-icon { position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px; background-color: var(--safe-green); color: white; border: 4px solid var(--dark-bg); border-radius: 50%; font-size: 2em; box-shadow: 0 0 10px var(--safe-green), 0 4px 15px rgba(0, 0, 0, 0.5); animation: pulseSecurity 2s infinite alternate; transition: all 0.3s; }
+        .chatbot-icon:hover { background-color: #1e7e34; transform: scale(1.1) rotate(10deg); box-shadow: 0 0 20px var(--safe-green), 0 0 35px rgba(40, 167, 69, 0.8); }
+        .welcome-popup { position: fixed; bottom: 110px; right: 30px; width: 280px; background-color: #f7f7f7; color: var(--dark-bg); border: 2px solid var(--primary-neon); border-radius: 10px; padding: 18px; box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), 0 8px 15px rgba(0, 0, 0, 0.4); z-index: 999; display: none; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Media Query */
+        @media (max-width: 768px) {
+            .features-bar { flex-direction: column; gap: 10px; }
+            .features-bar button { width: 100%; }
+            .header-title { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <div class="cyber-logo"></div>
+        <div class="styled-header-content">
+             <div class="header-title">Cyber Citizen Assistant</div>
+             <div class="header-tagline">Your AI Guide to Online Safety</div>
+        </div>
+    </div>
+
+    <div class="features-bar-container">
+        <div class="features-bar">
+            <button id="feature-audio"><i class="fas fa-microphone"></i> Audio Input</button>
+            <button id="feature-links"><i class="fas fa-link"></i> Useful Links</button>
+            <button id="feature-map"><i class="fas fa-map-marker-alt"></i> Nearest Police Station</button>
+            <button id="feature-faq"><i class="fas fa-question-circle"></i> Quick FAQ</button>
+            <button id="feature-report"><i class="fas fa-file-alt"></i> File Report Online</button>
+            <button id="feature-track"><i class="fas fa-crosshairs"></i> Track Case Status</button>
+        </div>
+    </div>
+    
+    <section class="chat-interface-section">
+        <div class="chat-container">
+            <div class="assistant-message">
+                <strong>Hello! Welcome to the Cyber Citizen Assistant.</strong> I am here to provide you with immediate, secure guidance for your online safety needs.
+                <br><br>
+                Please select one of the following options to tell me how I can assist you:
+            </div>
+            
+            <ul class="user-options">
+                <li><button data-action="financial-fraud"><i class="fas fa-money-bill-wave"></i> Financial Fraud / Lost Money (Call 1930)</button></li>
+                <li><button data-action="social-harassment"><i class="fas fa-user-shield"></i> Social Media Harassment or Impersonation</button></li>
+                <li><button data-action="phishing-spam"><i class="fas fa-envelope-open-text"></i> Phishing, Spam, or Email Scams</button></li>
+                <li><button data-action="tech-advice"><i class="fas fa-laptop-code"></i> Technical Security Advice (Passwords, VPNs, etc.)</button></li>
+                <li><button data-action="check-cyber-laws"><i class="fas fa-balance-scale"></i> Check Cyber Laws and Legal Procedures</button></li>
+            </ul>
+        </div>
+    </section>
+
+    <header class="hero-section">
+        <h1>
+            <i class="fas fa-shield-alt" style="color: var(--secondary-neon); margin-right: 15px;"></i> 
+            **RISE ABOVE THE THREAT.** YOUR DIGITAL STRENGTH STARTS HERE.
+        </h1>
+        <p>
+            Forge your defense with the Cyber Citizen Assistant—your definitive guide to **online safety**, rapid **cybercrime reporting**, and **immediate, decisive assistance** across India.
+        </p>
+        <a href="#guide" class="cta-button">
+            <i class="fas fa-lock"></i> ACT NOW: SECURE YOUR DIGITAL LIFE
+        </a>
+    </header>
+
+    <div class="crime-animation-container">
+        <div class="scrolling-help-text">
+            <span>*** WHAT HELP DO YOU WANT? ***</span>
+            <span>*** LOST FUNDS? CALL <span class="emergency-call" style="animation: none; display: inline;">1930</span> NOW ***</span>
+            <span>*** REPORT FRAUD? ***</span>
+        </div>
+        <div class="security-logo-indicator">
+            <i class="fas fa-shield-halved"></i> 
+        </div>
+    </div>
+    
+    <section id="guide" class="info-section">
+        <h2>CYBER DEFENSE INITIATIVES</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3><i class="fas fa-money-bill-transfer" style="color: var(--secondary-neon);"></i> Financial Fraud</h3>
+                <p>If you have lost money, act immediately! Your "Golden Hour" is critical.</p>
+                <p class="emergency-call">📞 Call 1930 NOW!</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-user-slash" style="color: var(--secondary-neon);"></i> Social Media Issues</h3>
+                <p>Facing harassment, fake profiles, or defamation? Report to the platform, secure evidence, and contact the police.</p>
+                <p>We can help guide you through the process.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-brain" style="color: var(--secondary-neon);"></i> General Guidance</h3>
+                <p>Need information on cyber laws, advanced security, or phishing detection? Ask our assistant for precise, localized advice.</p>
+                <p>Always refer to <a href="https://cybercrime.gov.in/" target="_blank" style="color: var(--primary-neon); text-decoration: none;">cybercrime.gov.in</a></p>
+            </div>
+        </div>
+    </section>
+
+    <button id="chatbot-button" class="chatbot-icon" title="Chat with the Assistant">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <div id="welcome-popup" class="welcome-popup">
+        <p style="font-weight: bold; color: var(--safe-green);"><i class="fas fa-handshake"></i> Connection Established.</p>
+        <p>I am your Cyber Citizen Assistant. I will now open in a new tab.</p>
+        <p style="margin-top: 10px;">**Query Examples:** "I lost money," "Fake Instagram account," "Phishing email."</p>
+    </div>
+
+    <footer>
+        &copy; 2025 Cyber Citizen Initiative. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatbotButton = document.getElementById('chatbot-button');
+            const welcomePopup = document.getElementById('welcome-popup');
+            const CHATBOT_URL = "chat_interface.html"; /* NOTE: Link updated to the file name used previously for the external chat window */
+
+            // Functionality: Show popup and open chat on click
+            chatbotButton.addEventListener('click', () => {
+                welcomePopup.style.display = 'block';
+                window.open(CHATBOT_URL, '_blank');
+                
+                setTimeout(() => {
+                    welcomePopup.style.display = 'none';
+                }, 5000);
+            });
+
+            // Logic to hide popup if the user clicks anywhere else
+            document.addEventListener('click', (event) => {
+                if (welcomePopup.style.display === 'block' && 
+                    !welcomePopup.contains(event.target) && 
+                    event.target !== chatbotButton) {
+                    welcomePopup.style.display = 'none';
+                }
+            });
+            
+            // --- Feature Button Placeholder Logic (CONSOLE LOGS) ---
+            const featureButtons = document.querySelectorAll('.features-bar button');
+            featureButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    console.log('Feature Clicked: ' + button.textContent.trim() + ' (Functionality to be implemented)');
+                    alert('Functionality for ' + button.textContent.trim() + ' will load in the chat interface!');
+                });
+            });
+            
+            // --- User Option Button Placeholder Logic (CONSOLE LOGS) ---
+            const optionButtons = document.querySelectorAll('.user-options button');
+            optionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const action = button.getAttribute('data-action');
+                    console.log('User Selected: ' + action.replace('-', ' ').toUpperCase() + ' (This would now load the next step in the chat)');
+                    alert('You selected: ' + button.textContent.trim() + '. The chat would now guide you through this process.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

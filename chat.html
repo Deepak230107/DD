@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Citizen Assistant Terminal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Dark Cyber Theme Background */
+        body {
+            font-family: 'Consolas', 'Courier New', monospace; /* Monospace font for tech feel */
+            background-color: #0A0A0A; /* Very dark background */
+            color: #00FF00; /* Neon green text for terminal look */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .chat-container {
+            width: 95%; /* Make it nearly full width on large screens */
+            max-width: 1200px; /* **WIDER CONTAINER MAX WIDTH** */
+            height: 90vh; /* Taller container */
+            background-color: #1A1A1A; /* Dark panel color */
+            border: 2px solid #00FFFF; /* Cyan border */
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5); /* Cyan glow effect */
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header (Top Bar) */
+        .chat-header {
+            background-color: #00FFFF; /* Cyan highlight */
+            color: #000;
+            padding: 10px 15px;
+            text-align: left;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-header i {
+            margin-right: 10px;
+            color: #0A0A0A;
+            animation: blink 1s step-start infinite; /* Blinking effect */
+        }
+        
+        /* Message Box */
+        .chat-box {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #1A1A1A;
+            border-bottom: 1px dashed #333;
+        }
+        
+        /* Scrollbar styling for a cleaner look */
+        .chat-box::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-box::-webkit-scrollbar-thumb {
+            background: #00FFFF;
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            display: flex;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bot Message Styling */
+        .bot-message {
+            justify-content: flex-start;
+        }
+        .bot-message .message-content {
+            background-color: #002200; /* Dark green for bot */
+            color: #00FF00; /* Neon green text */
+            border: 1px solid #00FF00;
+            border-radius: 4px;
+            border-top-left-radius: 0;
+            text-align: left;
+        }
+
+        /* User Message Styling */
+        .user-message {
+            justify-content: flex-end;
+        }
+        .user-message .message-content {
+            background-color: #000033; /* Dark blue for user */
+            color: #00FFFF; /* Cyan text */
+            border: 1px solid #00FFFF;
+            border-radius: 4px;
+            border-top-right-radius: 0;
+            text-align: right;
+        }
+
+        .message-content {
+            padding: 8px 12px;
+            max-width: 60%; /* Adjusted for wider screen space */
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+        
+        /* Advanced Features Bar */
+        .features-bar {
+            padding: 10px 15px;
+            background-color: #2A2A2A;
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid #333;
+        }
+
+        .features-bar button {
+            background-color: #3A3A3A;
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .features-bar button:hover {
+            background-color: #004400;
+            box-shadow: 0 0 5px #00FF00;
+        }
+
+        /* Input Bar */
+        .chat-input {
+            padding: 15px;
+            display: flex;
+            background-color: #1A1A1A;
+            border-top: 2px solid #00FFFF; /* Stronger separation line */
+        }
+
+        .chat-input input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #00FFFF; /* Cyan border */
+            border-radius: 4px;
+            background-color: #00001A; /* Dark blue input field */
+            color: #00FFFF;
+            font-family: 'Consolas', monospace;
+            font-size: 1em;
+        }
+        
+        .chat-input input[type="text"]::placeholder {
+            color: #009999;
+        }
+
+        .chat-input button {
+            background-color: #00FF00;
+            color: #0A0A0A;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .chat-input button:hover {
+            background-color: #00AA00;
+        }
+        
+        /* Blinking cursor effect */
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <i class="fas fa-robot"></i> CYBER CITIZEN ASSISTANT (V 1.2 BETA)
+        </div>
+        
+        <div class="features-bar">
+            <button id="feature-audio"><i class="fas fa-microphone"></i> Audio Input</button>
+            <button id="feature-links"><i class="fas fa-link"></i> Get Links</button>
+            <button id="feature-map"><i class="fas fa-map-marker-alt"></i> Nearest Station</button>
+            <button id="feature-faq"><i class="fas fa-question-circle"></i> Quick FAQ</button>
+        </div>
+        
+        <div class="chat-box" id="chat-box">
+            </div>
+
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder=">> ENTER COMMAND OR QUERY..." autofocus>
+            <button id="send-button">EXECUTE</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatBox = document.getElementById('chat-box');
+            const userInput = document.getElementById('user-input');
+            const sendButton = document.getElementById('send-button');
+
+            // --- Placeholder Functions for Advanced Features ---
+            document.getElementById('feature-audio').addEventListener('click', () => {
+                addMessage("Initiating Audio Module... Speak into your microphone now.", 'bot');
+            });
+            document.getElementById('feature-links').addEventListener('click', () => {
+                addMessage("Searching last response context for Official Links. Please ask your question first.", 'bot');
+            });
+            document.getElementById('feature-map').addEventListener('click', () => {
+                addMessage("Initiating search for nearest cyber cell station... Please provide your current City or Pin Code.", 'bot');
+            });
+            document.getElementById('feature-faq').addEventListener('click', () => {
+                addMessage("FAQ: Please select a topic: [1] I was scammed, [2] My data was leaked, [3] Cyberbullying.", 'bot');
+            });
+
+
+            // --- Function to add a message to the chat box ---
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = text;
+                
+                messageDiv.appendChild(contentDiv);
+                chatBox.appendChild(messageDiv);
+                
+                // Scroll to the latest message
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            // --- Initial Bot Message (Cyber Crime Greeting) ---
+            const initialGreeting = "System Initialized. Access Level: Citizen. PROTOCOL ALPHA-1: CRITICAL ALERT: If lost funds are the concern, immediately CALL 1930. Otherwise, describe your situation (e.g., 'Fake Instagram' or 'Phishing link').";
+            
+            // Wait for the page to load, then display the initial bot message
+            setTimeout(() => {
+                addMessage(initialGreeting, 'bot');
+            }, 500); 
+
+            // --- Simple Placeholder for User Interaction ---
+            sendButton.addEventListener('click', () => handleUserInput());
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleUserInput();
+                }
+            });
+
+            function handleUserInput() {
+                const text = userInput.value.trim();
+                if (text === "") return;
+
+                addMessage(text, 'user');
+                userInput.value = '';
+
+                // Simulate bot response after user input (This would normally call your main.py server)
+                setTimeout(() => {
+                    let response;
+                    if (text.toLowerCase().includes("1930") || text.toLowerCase().includes("money") || text.toLowerCase().includes("fund")) {
+                        response = "ALERT: FINANCIAL FRAUD DETECTED. Action Required: Immediately cease all communication with the fraudulent party and contact the National Cyber Crime Helpline at 1930. Do not share banking details.";
+                    } else if (text.toLowerCase().includes("instagram") || text.toLowerCase().includes("harassment") || text.toLowerCase().includes("social media")) {
+                        response = "SOCIAL MEDIA PROTOCOL: First, utilize the platform's internal reporting mechanism. Second, file a comprehensive report on the national portal: cybercrime.gov.in. Provide all links and screenshots.";
+                    } else if (text.toLowerCase().includes("help")) {
+                        response = "Query: HELP received. Please specify the category: [1] Financial Crime, [2] Social Media/Harassment, [3] Data Security, or [4] General Guidance.";
+                    } else {
+                        response = "Processing query: '"+text+"'. Please standby. Initiating RAG data retrieval to generate precise step-by-step guidance. Estimated wait: 1-2 cycles.";
+                    }
+                    addMessage(response, 'bot');
+                }, 1000); 
+            }
+        });
+    </script>
+</body>
+</html>
